@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Almacenes - Confirmación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <div class="checkmark"></div>
+        </div>
+
+        <h1>¡Email confirmado exitosamente!</h1>
+        
+        <p>Tu cuenta ha sido verificada correctamente. Ya puedes cerrar esta ventana y usar la aplicación móvil del Sistema de Almacenes.</p>
+
+        <div class="app-info">
+            <h3>🏪 Sistema de Almacenes</h3>
+            <p>Regresa a la aplicación móvil para acceder a todas las funcionalidades del sistema.</p>
+        </div>
+
+        <button class="close-button" onclick="window.close()">
+            Cerrar ventana
+        </button>
+
+        <div class="footer">
+            <p>© 2025 Sistema de Almacenes - Confirmación de registro</p>
+        </div>
+    </div>
+
+    <script>
+        // Agregar efecto de confeti (opcional)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-cerrar ventana después de 10 segundos (opcional)
+            setTimeout(function() {
+                if (confirm('¿Deseas cerrar automáticamente esta ventana?')) {
+                    window.close();
+                }
+            }, 10000);
+        });
+
+        // Detectar si la página se abrió desde la app móvil
+        function detectMobileApp() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            if (/android/i.test(userAgent) || /iPad|iPhone|iPod/.test(userAgent)) {
+                document.querySelector('.app-info p').textContent = 
+                    'Puedes regresar a la aplicación usando el botón "Atrás" de tu dispositivo.';
+            }
+        }
+
+        detectMobileApp();
+    </script>
+</body>
+</html>
